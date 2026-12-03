@@ -125,7 +125,7 @@ body {
     width: 75%;
     height: auto;
 
-    margin: 100px auto 50px;
+    margin: 100px auto 75px;
 
     animation: floating 16s linear infinite;
 }
@@ -227,6 +227,44 @@ nav {
     transform: scale(1.1);
 }
 
+
+
+.title-a-propos {
+    display: flex;
+    justify-content: center;
+    font-size: 60px;
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.a-propos-text {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    gap: 40px;
+    /* height: 400px; */
+}
+
+.a-propos-p1 {
+    /* display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center; */
+    margin: 0px;
+
+    width: 300px;
+}
+
+.a-propos-p2 {
+    /* display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center; */
+    margin: 0px;
+
+    width: 300px;
+}
 
 
 #PROJETS {
