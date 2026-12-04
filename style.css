@@ -1,6 +1,13 @@
 :root {
     --background-color: #FAF3DD;
     --dot-color: #B8B3A6;
+    --text-color: #000000;
+}
+
+body.dark-mode {
+    --background-color: #303030;
+    --dot-color: #666666;
+    --text-color: #FFFFFF;
 }
 
 /* POLICES */
@@ -28,10 +35,16 @@
 body {
     margin: 0;
     min-height: 100vh;
-
+    
     isolation: isolate;
     background-color: var(--background-color);
     font-family: "Crimson Pro", serif;
+
+    color: var(--text-color);
+    
+    transition:
+        background-color 0.6s ease,
+        color 0.6s ease;
 }
 
 /* QUADRILLAGE */
@@ -39,14 +52,16 @@ body {
 #dot-background {
     position: fixed;
     inset: 0;
-
+    
     width: 100%;
     height: 100%;
-
+    
     background-color: var(--background-color);
-
+    
     pointer-events: none;
     z-index: -1;
+
+    transition: background-color 0.6s ease;
 }
 
 
@@ -81,7 +96,7 @@ body {
 
     margin-top: 15px;
 
-    background-color: black;
+    background-color: var(--text-color);
     border-radius: 999px;
 }
 
@@ -198,7 +213,7 @@ nav {
 }
 
 .nav a {
-    color: black;
+    color: var(--text-color);
     text-decoration: none;
     font-size: 30px;
 }
@@ -218,7 +233,7 @@ nav {
     content: "";
     width: 6px;
     height: 45px;
-    background-color: black;
+    background-color: var(--text-color);
     border-radius: 999px;
 }
 
@@ -295,7 +310,7 @@ nav {
 .chose-content svg {
     width: 20px;
     height: 20px;
-    fill: #000000;
+    fill: var(--text-color);
     margin: 5px;
 }
 
@@ -357,4 +372,33 @@ nav {
 
 .project-card:hover {
     transform: translateX(-100px) scale(1.075);
+}
+
+.project-content {
+    height: 0;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 90%;
+    margin-inline: auto;
+}
+
+.project-content h3 {
+    font-size: 50px;
+    margin: 0px;
+}
+
+.project-content video {
+    width: 180px;
+    height: 180px;
+    padding-top: 50px;
+    padding-bottom: 50px;
+}
+
+.project-content.active {
+    height: auto;
 }
