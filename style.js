@@ -12,8 +12,12 @@ const maxScale = 2.5;
 const growSpeed = 0.08;
 const shrinkSpeed = 0.01;
 
-const dotColor = getComputedStyle(document.documentElement)
-    .getPropertyValue("--dot-color").trim();
+let dotColor = [184, 179, 166];
+
+const lightDotColor = [184, 179, 166];
+const darkDotColor = [102, 102, 102];
+
+const colorTransitionSpeed = 0.06;
 
 // VARIABLES
 
@@ -97,7 +101,17 @@ function animate() {
         window.innerHeight
     );
 
-    ctx.fillStyle = dotColor;
+   const targetColor = document.body.classList.contains("dark-mode")
+    ? darkDotColor
+    : lightDotColor;
+
+dotColor = dotColor.map((color, i) => {
+    return color + (targetColor[i] - color)
+        * colorTransitionSpeed;
+});
+
+ctx.fillStyle = `rgb(${dotColor.join(",")})`;
+
     ctx.beginPath();
 
     dots.forEach(dot => {
@@ -157,14 +171,34 @@ animate();
 
 const projects = document.getElementById("PROJETS");
 
-window.addEventListener("scroll", () => {
+const themeThreshold = 0.6;
 
-    const position = projects.getBoundingClientRect().top;
+function updateTheme() {
 
-    if (position < window.innerHeight * 0.5) {
-        document.body.classList.add("dark-mode");
-    } else {
-        document.body.classList.remove("dark-mode");
-    }
+    const rect = projects.getBoundingClientRect();
+    const threshold = window.innerHeight * themeThreshold;
 
+    const isDark =
+        rect.top < threshold &&
+        rect.bottom > threshold;
+
+    document.body.classList.toggle("dark-mode", isDark);
+}
+
+window.addEventListener("scroll", updateTheme, {
+    passive: true
+});
+
+window.addEventListener("resize", updateTheme);
+
+updateTheme();
+
+const projectCards = document.querySelectorAll(".project-card");
+
+projectCards.forEach(card => {
+    card.addEventListener("click", () => {
+        const content = card.nextElementSibling;
+
+        content.classList.toggle("active");
+    });
 });
